@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="크롬 확장 프로그램 담아의 SCR-14 옮기지 못한 영상 화면을 실제로 가져다 쓸 수 있는 HTML·CSS 코드입니다. 디자인 토큰과 컴포넌트 스타일, 상태별 표시 규칙이 들어 있고, 위 막대에서 상태를 바꿔 보거나 코드를 복사·저장할 수 있습니다." data-dev>
+<title>SCR-14 옮기지 못한 영상 · 담아</title>
+<!--
+  담아 SCR-14 옮기지 못한 영상
+  확장 프로그램 파일: list.html (받아쓰기를 끝내지 못한 영상)
+  화면설계서: 담아 화면설계서 SCR-14 (번호별 동작·상태·예외 설명)
+  상태: 화면 루트의 data-state = nospeech | unavailable | retry
+  이 파일은 정적 마크업이에요. 데이터·클릭 동작은 확장 프로그램 코드에서 붙여 주세요.
+-->
+<style>
+/* ===== 담아 디자인 토큰 (모든 화면 공통) ===== */
+:root{
+  --da-primary:#2563EB; --da-primary-hover:#1D4ED8; --da-primary-weak:#EFF4FF;
+  --da-text:#111827; --da-text-2:#4B5563; --da-text-3:#6B7280; --da-text-4:#9CA3AF;
+  --da-bg:#F7F8FA; --da-surface:#FFFFFF; --da-line:#E5E7EB; --da-line-2:#F0F1F3;
+  --da-danger:#DC2626; --da-danger-weak:#FEF2F2; --da-hl:#FDE68A;
+  --da-radius:12px; --da-radius-sm:8px; --da-pill:999px;
+  /* 글자 크기 단계 (화면설계서 6장). 이 단계 안에서만 골라요 */
+  --da-fs-display:32px; --da-fs-title:20px; --da-fs-subtitle:16px; --da-fs-body:15px; --da-fs-body-sm:14px; --da-fs-caption:13px; --da-fs-micro:12px;
+  /* 여백 단계: 4px와 8px의 배수 */
+  --da-space-1:4px; --da-space-2:8px; --da-space-3:12px; --da-space-4:16px; --da-space-5:24px; --da-space-6:32px; --da-space-7:48px;
+  --da-shadow:0 8px 24px rgba(17,24,39,.12);
+  --da-focus:0 0 0 3px rgba(37,99,235,.35);
+  /* 폰트: 확장 프로그램에서는 Noto Sans KR 파일을 패키지에 넣고 @font-face로 불러 주세요(원격 폰트는 막힐 수 있어요). */
+  --da-font:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--da-font);font-size:14px;line-height:1.5;color:var(--da-text);background:var(--da-bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:none;box-shadow:var(--da-focus)}
+.da-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 버튼 */
+.da-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:var(--da-radius);border:1px solid transparent;background:var(--da-line-2);color:var(--da-text);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.da-btn--primary{background:var(--da-primary);color:#fff}
+.da-btn--primary:hover{background:var(--da-primary-hover)}
+.da-btn--outline{background:var(--da-surface);border-color:var(--da-line);color:var(--da-text-2)}
+.da-btn--ghost{background:transparent;color:var(--da-text-3)}
+.da-btn--danger{background:var(--da-danger);color:#fff}
+.da-btn--sm{height:34px;padding:0 12px;font-size:13px;border-radius:var(--da-radius-sm)}
+.da-btn--block{width:100%}
+.da-btn:disabled,.da-btn[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+
+/* 칩 · 태그 · 상태 배지 */
+.da-chip{height:32px;padding:0 14px;border-radius:var(--da-pill);border:1px solid var(--da-line);background:var(--da-surface);color:var(--da-text-2);font-size:13px;font-weight:600}
+.da-chip[aria-pressed="true"]{background:var(--da-text);border-color:var(--da-text);color:#fff}
+.da-chip--ghost{border-color:transparent;background:var(--da-line-2)}
+.da-chip:disabled{opacity:.4;cursor:not-allowed}
+.da-tags{display:flex;flex-wrap:wrap;gap:6px}
+.da-tag{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:var(--da-pill);background:var(--da-primary-weak);color:var(--da-primary);font-size:12.5px;font-weight:600}
+.da-status{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.da-status--ing{background:var(--da-primary-weak);color:var(--da-primary)}
+.da-status--gray{background:var(--da-line-2);color:var(--da-text-3)}
+.da-status--fail{background:var(--da-danger-weak);color:var(--da-danger)}
+mark.da-hl{background:var(--da-hl);color:inherit;border-radius:3px;padding:0 1px}
+mark.da-hl--now{background:var(--da-primary);color:#fff}
+.da-thumb{flex:none;width:48px;height:64px;border-radius:var(--da-radius-sm);background:var(--da-line);display:grid;place-items:center;color:var(--da-text-4)}
+
+/* ===== 전체 목록 페이지(list.html) 공통 ===== */
+.da-app{display:grid;grid-template-rows:auto auto 1fr;height:100vh;min-width:960px}
+.da-top{display:flex;align-items:center;justify-content:space-between;padding:16px 28px 0}
+.da-brand{display:flex;align-items:center;gap:8px;font-size:18px}
+.da-brand b{font-weight:800}
+.da-count{font-size:13px;color:var(--da-text-3);margin-left:4px}
+.da-acct{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:0;border-radius:var(--da-radius-sm);background:transparent;color:var(--da-text-2);font-size:13px}
+.da-acct:hover{background:var(--da-line-2)}
+.da-searchbar{padding:14px 28px 12px}
+.da-search{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:var(--da-radius);background:var(--da-surface);border:1.5px solid var(--da-line);color:var(--da-text-2)}
+.da-search:focus-within,.da-search.is-active{border-color:var(--da-primary)}
+.da-search input{flex:1;border:0;outline:0;background:transparent;font-size:16px;color:var(--da-text)}
+.da-search input::placeholder{color:var(--da-text-4)}
+.da-search input:disabled{cursor:not-allowed}
+.da-search__clear{border:0;background:transparent;color:var(--da-text-4);display:grid;place-items:center;width:28px;height:28px;border-radius:50%}
+.da-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.da-filters__sep{width:1px;height:18px;background:var(--da-line);margin:0 8px}
+.da-filters__label{font-size:12px;color:var(--da-text-3);margin-right:2px}
+.da-cols{display:grid;grid-template-columns:400px 1fr;gap:16px;padding:0 28px 24px;min-height:0}
+.da-cols--one{grid-template-columns:1fr}
+.da-panel{background:var(--da-surface);border-radius:var(--da-radius);border:1px solid var(--da-line);overflow:auto;min-height:0;position:relative}
+.da-group{position:sticky;top:0;z-index:1;background:var(--da-surface);padding:14px 16px 6px;font-size:12px;font-weight:700;color:var(--da-text-3)}
+.da-rows{list-style:none;margin:0;padding:0 8px 8px}
+.da-row{display:flex;gap:12px;width:100%;padding:10px 8px;border:0;border-radius:var(--da-radius-sm);background:transparent;text-align:left;align-items:flex-start}
+.da-row:hover{background:var(--da-bg)}
+.da-row[aria-current="true"]{background:var(--da-primary-weak)}
+.da-row__body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.da-row__title{font-size:14.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.da-row__snippet{font-size:13px;color:var(--da-text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.da-row__meta{font-size:12px;color:var(--da-text-3)}
+.da-result-count{padding:14px 16px 6px;font-size:13px;font-weight:700;color:var(--da-text-2)}
+.da-totop{position:sticky;bottom:16px;margin:0 16px 0 auto;display:flex;align-items:center;gap:4px;height:36px;padding:0 14px;border:1px solid var(--da-line);border-radius:var(--da-pill);background:var(--da-surface);box-shadow:var(--da-shadow);font-size:13px;font-weight:600;color:var(--da-text-2)}
+/* 상세 */
+.da-detail{padding:24px 28px;display:flex;flex-direction:column;gap:20px}
+.da-dh{display:flex;gap:16px;align-items:flex-start}
+.da-dh .da-thumb{width:72px;height:96px}
+.da-dh__main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.da-dh__title{font-size:20px;font-weight:800;line-height:1.35;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.da-dh__meta{font-size:13px;color:var(--da-text-3)}
+.da-dh__actions{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.da-dh__more{display:flex;gap:6px;flex:none}
+.da-card{border-radius:var(--da-radius);background:var(--da-bg);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.da-card__head{display:flex;align-items:center;justify-content:space-between}
+.da-card__head h2{font-size:14px;font-weight:800}
+.da-aibadge{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--da-text-3)}
+.da-kv{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;margin:0;font-size:13.5px}
+.da-kv dt{color:var(--da-text-3)} .da-kv dd{margin:0}
+.da-trans h2{font-size:14px;font-weight:800;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.da-trans h2 small{font-size:12px;font-weight:600;color:var(--da-text-3)}
+.da-trans p{font-size:15px;line-height:1.8;color:var(--da-text)}
+.da-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:48px 24px;height:100%}
+.da-empty h2{font-size:20px;font-weight:800}
+.da-empty p{font-size:14px;color:var(--da-text-2);max-width:420px}
+.da-empty__note{font-size:12.5px;color:var(--da-text-3)}
+/* ===== SCR-14 옮기지 못한 영상 ===== */
+.da-notice{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px;border-radius:var(--da-radius);background:var(--da-bg)}
+.da-notice b{font-size:16px}
+.da-notice p{font-size:13.5px;color:var(--da-text-2)}
+.da-notice .da-btn{margin-top:6px}
+
+/* ===== 상태 표시 규칙: 화면 루트의 data-state 값에 따라 data-when(그 상태에서만 보임)·data-unless(그 상태에서 숨김)를 켜고 꺼요 ===== */
+[data-when]{display:none}
+[data-state="nospeech"] [data-when~="nospeech"],[data-state="nospeech"][data-when~="nospeech"]{display:var(--d,block)}
+[data-state="nospeech"] [data-unless~="nospeech"]{display:none}
+[data-state="unavailable"] [data-when~="unavailable"],[data-state="unavailable"][data-when~="unavailable"]{display:var(--d,block)}
+[data-state="unavailable"] [data-unless~="unavailable"]{display:none}
+[data-state="retry"] [data-when~="retry"],[data-state="retry"][data-when~="retry"]{display:var(--d,block)}
+[data-state="retry"] [data-unless~="retry"]{display:none}
+</style>
+<style data-dev>
+html{padding-top:52px}
+.da-app,.da-sd{height:calc(100vh - 52px)}
+.dev-bar{position:fixed;top:0;left:0;right:0;z-index:2147483647;height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#111827;color:#E5E7EB;font:13px/1.3 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:auto;white-space:nowrap}
+.dev-bar a{color:#93C5FD;text-decoration:none;font-weight:700}
+.dev-bar .f{font-family:ui-monospace,Menlo,monospace;color:#9CA3AF}
+.dev-bar .sp{flex:1}
+.dev-bar .st{display:flex;gap:4px;align-items:center}
+.dev-bar button{height:32px;padding:0 12px;border-radius:8px;border:1px solid #374151;background:#1F2937;color:#E5E7EB;font:inherit;font-weight:600;cursor:pointer}
+.dev-bar button[aria-pressed="true"]{background:#2563EB;border-color:#2563EB;color:#fff}
+.dev-bar button.pri{background:#fff;color:#111827;border-color:#fff}
+.dev-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:2147483647;opacity:0;pointer-events:none;transition:opacity .2s}.dev-toast.on{opacity:1}
+.dev-code{position:fixed;inset:0;z-index:2147483647;background:rgba(17,24,39,.6);display:none;place-items:center;padding:24px}.dev-code.on{display:grid}
+.dev-code>div{width:min(900px,100%);height:min(80vh,700px);background:#fff;border-radius:12px;display:flex;flex-direction:column;gap:10px;padding:16px}
+.dev-code textarea{flex:1;width:100%;font:12px/1.5 ui-monospace,Menlo,monospace;border:1px solid #E5E7EB;border-radius:8px;padding:10px}
+
+</style>
+</head>
+<body>
+<div class="dev-bar" id="dev-bar" data-dev data-file="failed.html"><a href="../failed.html">← SCR-14 옮기지 못한 영상 화면설계서</a><span class="f">code/failed.html · 확장 프로그램 파일: list.html (받아쓰기를 끝내지 못한 영상)</span><span class="st"><span>상태</span><button type="button" data-set-state="nospeech" aria-pressed="true">받아쓸 말 없음</button><button type="button" data-set-state="unavailable" aria-pressed="false">볼 수 없는 영상</button><button type="button" data-set-state="retry" aria-pressed="false">다시 시도 필요</button></span><span class="sp"></span><a href="no-results.html" title="SCR-13 검색 결과 없음">←</a><button type="button" id="dev-save">HTML 저장</button><button type="button" class="pri" id="dev-copy">코드 복사</button></div>
+<div class="dev-toast" id="dev-toast" role="status" data-dev></div>
+<div class="dev-code" id="dev-code" data-dev><div><p></p><textarea readonly aria-label="화면 코드"></textarea><button type="button">닫기</button></div></div>
+<div class="da-app" data-state="nospeech">
+  <header class="da-top">
+    <div class="da-brand"><svg class="da-logo" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2563EB"/><g transform="translate(3.6 3.6) scale(.7)"><path d="M5.5 2.5h13v19L12 16.8 5.5 21.5z" fill="#fff"/><path d="M8 7h3.1l1.2 1.4H16v5.8H8z" fill="#2563EB"/></g></svg><b>담아</b><span class="da-count">저장한 영상 26개</span></div>
+    <div class="da-account"><button class="da-acct" type="button" aria-haspopup="menu" aria-expanded="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 19a6.5 6.5 0 0 1 13 0"/></svg><span>jiwon@gmail.com</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <!-- 누르면 메뉴: [로그아웃] → 로그아웃 후 welcome.html(SCR-01)로 이동 (ACC-03) --></div>
+  </header>
+  <div class="da-searchbar">
+    <form role="search" onsubmit="return false">
+      <label class="da-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span class="da-sr">저장한 영상 검색</span>
+        <input type="search" name="q" placeholder="기억나는 단어로 찾아보세요 (예: 보고서 요약 툴)" autocomplete="off"></label>
+    </form>
+    <div class="da-filters">
+      <div role="group" aria-label="플랫폼"><button class="da-chip" type="button" aria-pressed="true">전체</button><button class="da-chip" type="button" aria-pressed="false">유튜브</button><button class="da-chip" type="button" aria-pressed="false">인스타</button><button class="da-chip" type="button" aria-pressed="false">틱톡</button></div><span class="da-filters__sep" aria-hidden="true"></span><span class="da-filters__label">최근 검색어</span><button class="da-chip da-chip--ghost" type="button">요약</button><button class="da-chip da-chip--ghost" type="button">연말정산</button><button class="da-chip da-chip--ghost" type="button">청소기</button>
+    </div>
+  </div>
+  <main class="da-cols">
+    <section class="da-panel" aria-label="저장한 영상 목록">
+      <h2 class="da-group">오늘</h2>
+      <ul class="da-rows">
+        <li><button class="da-row" type="button" aria-current="true"><span class="da-thumb"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l8 5-8 5z"/></svg></span><span class="da-row__body"><span class="da-row__title">잔잔한 새벽 카페 재즈 모음</span><span><span class="da-status da-status--gray">받아쓸 말 없음</span></span><span class="da-row__meta">재즈 한 스푼 · 틱톡 · 오후 1:05</span></span></button></li>
+        <li><button class="da-row" type="button"><span class="da-thumb"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l8 5-8 5z"/></svg></span><span class="da-row__body"><span class="da-row__title">자취방 수납 꿀팁 5가지</span><span><span class="da-status da-status--gray">볼 수 없는 영상</span></span><span class="da-row__meta">정리하는 자취생 · 인스타 · 오전 11:20</span></span></button></li>
+        <li><button class="da-row" type="button"><span class="da-thumb"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l8 5-8 5z"/></svg></span><span class="da-row__body"><span class="da-row__title">여름휴가 짐 10분 만에 싸는 법</span><span><span class="da-status da-status--fail">다시 시도 필요</span></span><span class="da-row__meta">여행 가는 날 · 유튜브 · 오전 10:02</span></span></button></li>
+        <li><button class="da-row" type="button"><span class="da-thumb"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l8 5-8 5z"/></svg></span><span class="da-row__body"><span class="da-row__title">회의록 3분 만에 끝내는 AI 요약 툴 3가지</span><span class="da-row__meta">일잘러 김대리 · 유튜브 · 오전 9:42</span></span></button></li>
+      </ul>
+      <!-- 이유별 배지: 할 일이 없는 이유는 회색, 다시 시도로 풀릴 수 있는 것만 빨간 글자 (LST-09, NOT-03) -->
+    </section>
+    <section class="da-panel da-detail" aria-label="상세">
+      <header class="da-dh">
+        <span class="da-thumb"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l8 5-8 5z"/></svg></span>
+        <div class="da-dh__main">
+          <h1 class="da-dh__title">잔잔한 새벽 카페 재즈 모음 <span class="da-status da-status--gray" data-when="nospeech" style="--d:inline-flex">받아쓸 말 없음</span><span class="da-status da-status--gray" data-when="unavailable" style="--d:inline-flex">볼 수 없는 영상</span><span class="da-status da-status--fail" data-when="retry" style="--d:inline-flex">다시 시도 필요</span></h1>
+          <p class="da-dh__meta">재즈 한 스푼 · 틱톡 · 오늘 오후 1:05 저장</p>
+          <div class="da-dh__actions">
+            <a class="da-btn da-btn--primary da-btn--sm" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>원본 영상 열기</a>
+            <button class="da-btn da-btn--outline da-btn--sm" type="button"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>링크 복사</button>
+          </div>
+        </div>
+        <div class="da-dh__more">
+          <button class="da-btn da-btn--outline da-btn--sm" type="button"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>수정하기</button>
+          <button class="da-btn da-btn--outline da-btn--sm" type="button"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14"/><path d="M10 4h4"/><path d="M7 7l1 13h8l1-13"/></svg>삭제</button>
+        </div>
+      </header>
+      <!-- nospeech: 다시 해도 결과가 같으니 다시 시도 버튼은 두지 않아요 -->
+      <div class="da-notice" data-when="nospeech" style="--d:flex"><span style="color:var(--da-text-3)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l-1 3 4-1.5A8 8 0 1 0 5 18z"/></svg></span><b>이 영상에는 받아쓸 말이 없어요</b><p>음악이나 화면으로만 전하는 영상이에요. 영상은 목록에 그대로 저장해 뒀어요.</p></div>
+      <!-- unavailable: 비공개·삭제·연령 제한·로그인 필요. 다시 공개됐으면 정리가 시작돼요 -->
+      <div class="da-notice" data-when="unavailable" style="--d:flex"><b>지금은 영상을 볼 수 없어요</b><p>비공개로 바뀌었거나 지워진 영상이에요. 다시 공개되면 옮길 수 있어요.</p><button class="da-btn da-btn--primary da-btn--sm" type="button">다시 확인하기</button></div>
+      <!-- retry: 서버 오류. 한 번 자동으로 다시 한 뒤에도 안 될 때만 보여요. 누르면 SCR-09(정리 중)로 -->
+      <div class="da-notice" data-when="retry" style="--d:flex"><b>잠깐 문제가 생겨서 옮기지 못했어요</b><p>다시 시도하면 대부분 바로 돼요.</p><button class="da-btn da-btn--primary da-btn--sm" type="button"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>다시 시도하기</button></div>
+      <!-- 받아쓴 내용이 없어도 찾을 수 있게 AI가 제목·채널명으로 태그를 채워요 (SAV-08) -->
+      <section class="da-card" aria-labelledby="t14"><div class="da-card__head"><h2 id="t14">태그</h2><span class="da-aibadge"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>AI가 제목으로 채움</span></div>
+        <div class="da-tags"><span class="da-tag">#재즈</span><span class="da-tag">#카페음악</span><span class="da-tag">#공부할때</span></div><p style="font-size:12.5px;color:var(--da-text-3)">태그를 달아 두면 나중에 검색으로 찾을 수 있어요.</p></section>
+    </section>
+  </main>
+</div>
+<script data-dev>
+(function(){
+  var root=document.querySelector('[data-state]'),DEF=root?root.getAttribute('data-state'):null;
+  var bar=document.getElementById('dev-bar'),toastEl=document.getElementById('dev-toast'),tt;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on');},2600);}
+  bar.querySelectorAll('[data-set-state]').forEach(function(b){b.addEventListener('click',function(){
+    root.setAttribute('data-state',b.getAttribute('data-set-state'));
+    bar.querySelectorAll('[data-set-state]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});});});
+  function code(){var c=document.documentElement.cloneNode(true);
+    c.querySelectorAll('[data-dev]').forEach(function(n){n.remove();});
+    var r=c.querySelector('[data-state]');if(r&&DEF)r.setAttribute('data-state',DEF);
+    return '<!doctype html>\n'+c.outerHTML.replace(/\n\s*\n\s*\n/g,'\n\n')+'\n';}
+  var box=document.getElementById('dev-code'),ta=box.querySelector('textarea');
+  function show(msg){box.querySelector('p').textContent=msg;ta.value=code();box.classList.add('on');ta.focus();ta.select();}
+  box.querySelector('button').addEventListener('click',function(){box.classList.remove('on');});
+  document.getElementById('dev-copy').addEventListener('click',function(){
+    var t=code();
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('코드를 복사했어요');},function(){show('바로 복사가 안 돼서 코드를 띄웠어요. 전체 선택된 상태에서 복사하세요.');});}
+    else show('바로 복사가 안 돼서 코드를 띄웠어요. 전체 선택된 상태에서 복사하세요.');});
+  var dl=null;try{var p=window.claude&&window.claude.use&&window.claude.use('downloads');if(p&&p.then)p.then(function(x){dl=x;},function(){});}catch(e){}
+  document.getElementById('dev-save').addEventListener('click',function(){
+    var fn=bar.getAttribute('data-file');
+    if(!dl){show('여기서는 바로 저장할 수 없어서 코드를 띄웠어요. 복사해서 '+fn+' 파일로 저장하세요.');return;}
+    dl.save({filename:fn,data:new Blob([code()],{type:'text/html'})}).then(function(){toast('저장했어요');},function(e){
+      if(e&&e.code==='declined')toast('저장을 취소했어요');else show('바로 저장할 수 없어서 코드를 띄웠어요. 복사해서 '+fn+' 파일로 저장하세요.');});});
+})();
+</script>
+</body>
+</html>

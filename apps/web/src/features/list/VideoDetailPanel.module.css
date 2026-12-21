@@ -1,0 +1,191 @@
+.panel {
+  background: var(--da-surface);
+  border-radius: var(--da-radius);
+  border: 1px solid var(--da-line);
+  overflow: auto;
+  min-height: 0;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mobileBack {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--da-primary);
+  font-size: var(--da-fs-body-sm);
+  font-weight: 700;
+  padding: 0;
+  width: fit-content;
+}
+
+@media (max-width: 1024px) {
+  .mobileBack {
+    display: inline-flex;
+  }
+}
+
+.dh {
+  display: flex;
+  gap: var(--da-space-4);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.dhMain {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dhTitle {
+  font-size: var(--da-fs-title);
+  font-weight: 800;
+  line-height: 1.35;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--da-space-2);
+  align-items: center;
+  color: var(--da-text);
+}
+
+.dhMeta {
+  font-size: var(--da-fs-caption);
+  color: var(--da-text-3);
+}
+
+.dhActions {
+  display: flex;
+  gap: var(--da-space-2);
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.dhMore {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.linkBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--da-radius-sm);
+  background: var(--da-primary);
+  color: #ffffff;
+  font-size: var(--da-fs-caption);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.linkBtn:hover {
+  background: var(--da-primary-hover);
+}
+
+.card {
+  border-radius: var(--da-radius);
+  background: var(--da-bg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardHead h2 {
+  font-size: var(--da-fs-body-sm);
+  font-weight: 800;
+}
+
+.aiBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--da-fs-micro);
+  color: var(--da-text-3);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.kv dt {
+  color: var(--da-text-3);
+}
+
+.kv dd {
+  margin: 0;
+  color: var(--da-text);
+}
+
+.transHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--da-space-2);
+  margin-bottom: 8px;
+}
+
+.transHead h2 {
+  font-size: var(--da-fs-body-sm);
+  font-weight: 800;
+  display: flex;
+  gap: var(--da-space-2);
+  align-items: center;
+}
+
+.transHead small {
+  font-size: var(--da-fs-micro);
+  font-weight: 600;
+  color: var(--da-text-3);
+}
+
+.transText {
+  font-size: var(--da-fs-body);
+  line-height: 1.8;
+  color: var(--da-text);
+}
+
+.statusCard {
+  padding: 20px;
+  border-radius: var(--da-radius);
+  background: var(--da-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.statusCard b {
+  font-size: var(--da-fs-subtitle);
+}
+
+.statusCard p {
+  font-size: 13.5px;
+  color: var(--da-text-2);
+}

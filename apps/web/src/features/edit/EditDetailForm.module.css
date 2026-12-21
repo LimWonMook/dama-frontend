@@ -1,0 +1,130 @@
+.panel {
+  background: var(--da-surface);
+  border-radius: var(--da-radius);
+  border: 1px solid var(--da-line);
+  overflow: auto;
+  min-height: 0;
+  padding: 24px 28px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--da-space-2);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--da-fs-caption);
+  font-weight: 700;
+  color: var(--da-text-2);
+}
+
+.input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid var(--da-line);
+  border-radius: var(--da-radius-sm);
+  background: var(--da-surface);
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--da-text);
+}
+
+.input:focus {
+  outline: 0;
+  border-color: var(--da-primary);
+}
+
+.inputError {
+  border-color: var(--da-danger);
+}
+
+.errorMsg {
+  font-size: var(--da-fs-micro);
+  font-weight: 600;
+  color: var(--da-danger);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.tagInput {
+  height: 28px;
+  width: 130px;
+  padding: 0 10px;
+  border-radius: var(--da-pill);
+  border: 1.5px solid var(--da-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  outline: 0;
+}
+
+.kvEdit {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.kvLabel {
+  font-weight: 400;
+  color: var(--da-text-3);
+}
+
+.sentences {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sentence {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.time {
+  flex: none;
+  width: 40px;
+  padding-top: 10px;
+  font-size: 12.5px;
+  color: var(--da-text-3);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.textarea {
+  flex: 1;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--da-line);
+  border-radius: var(--da-radius-sm);
+  resize: vertical;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--da-text);
+}
+
+.textarea:focus {
+  outline: 0;
+  border-color: var(--da-primary);
+}

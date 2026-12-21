@@ -1,0 +1,35 @@
+.panel {
+  background: var(--da-surface);
+  border-radius: var(--da-radius);
+  border: 1px solid var(--da-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 48px 24px;
+  height: 100%;
+}
+
+.icon {
+  color: var(--da-text-4);
+  margin-bottom: 4px;
+}
+
+.title {
+  font-size: var(--da-fs-title);
+  font-weight: 800;
+  color: var(--da-text);
+}
+
+.desc {
+  font-size: var(--da-fs-body-sm);
+  color: var(--da-text-2);
+  max-width: 420px;
+}
+
+.note {
+  font-size: 12.5px;
+  color: var(--da-text-3);
+}

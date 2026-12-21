@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "담아 - 쇼츠 정보 저장",
+  "version": "0.1.0",
+  "description": "유튜브 쇼츠·인스타 릴스·틱톡 영상을 원클릭으로 받아써 저장하고 단어 하나로 다시 찾아요.",
+  "permissions": ["storage", "tabs", "activeTab"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://www.instagram.com/*",
+    "https://www.tiktok.com/*",
+    "https://m.tiktok.com/*"
+  ],
+  "action": {
+    "default_title": "담아",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://www.instagram.com/*",
+        "https://www.tiktok.com/*",
+        "https://m.tiktok.com/*"
+      ],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

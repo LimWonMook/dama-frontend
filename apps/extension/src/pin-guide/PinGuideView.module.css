@@ -1,0 +1,143 @@
+.guide {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.embedded {
+  min-height: auto;
+  padding: 32px 20px;
+}
+
+.inner {
+  max-width: 760px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--da-space-4);
+  text-align: center;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--da-text);
+}
+
+.lead {
+  font-size: var(--da-fs-body);
+  color: var(--da-text-2);
+  line-height: 1.6;
+}
+
+.steps {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--da-space-3);
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step {
+  background: var(--da-surface);
+  border: 1px solid var(--da-line);
+  border-radius: var(--da-radius);
+  padding: var(--da-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--da-space-3);
+  text-align: left;
+}
+
+.stepHead {
+  display: flex;
+  align-items: center;
+  gap: var(--da-space-2);
+  font-size: var(--da-fs-body-sm);
+  font-weight: 800;
+  color: var(--da-text);
+}
+
+.stepNum {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--da-primary);
+  color: #ffffff;
+  font-size: var(--da-fs-micro);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.pic {
+  height: 72px;
+  border-radius: var(--da-radius-sm);
+  background: var(--da-bg);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--da-space-2);
+  padding: 0 12px;
+  color: var(--da-text-2);
+}
+
+.picMenu {
+  justify-content: center;
+}
+
+.hi {
+  outline: 2px solid var(--da-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menuPill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--da-surface);
+  border: 1px solid var(--da-line);
+  border-radius: var(--da-radius-sm);
+  padding: 6px 12px;
+  font-size: var(--da-fs-caption);
+  font-weight: 700;
+  color: var(--da-text);
+}
+
+.pinDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--da-primary);
+  margin-left: 8px;
+}
+
+.stepDesc {
+  font-size: var(--da-fs-caption);
+  color: var(--da-text-3);
+}
+
+.btns {
+  display: flex;
+  gap: var(--da-space-2);
+  justify-content: center;
+  flex-wrap: wrap;
+}

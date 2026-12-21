@@ -1,0 +1,28 @@
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px;
+  border-radius: var(--da-radius);
+  background: var(--da-bg);
+}
+
+.icon {
+  color: var(--da-text-3);
+}
+
+.notice b {
+  font-size: var(--da-fs-subtitle);
+  color: var(--da-text);
+}
+
+.notice p {
+  font-size: 13.5px;
+  color: var(--da-text-2);
+  line-height: 1.55;
+}
+
+.action {
+  margin-top: 6px;
+}

@@ -1,0 +1,39 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  padding: var(--da-space-4);
+}
+
+.dialog {
+  width: min(400px, 100%);
+  background: var(--da-surface);
+  border-radius: var(--da-radius-lg);
+  padding: var(--da-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--da-shadow);
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--da-text);
+}
+
+.desc {
+  font-size: var(--da-fs-body-sm);
+  color: var(--da-text-2);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--da-space-2);
+  margin-top: var(--da-space-2);
+}

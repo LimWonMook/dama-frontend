@@ -1,0 +1,134 @@
+.panel {
+  background: var(--da-surface);
+  border-radius: var(--da-radius);
+  border: 1px solid var(--da-line);
+  overflow: auto;
+  min-height: 0;
+  position: relative;
+}
+
+.groupHeader {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--da-surface);
+  padding: 14px 16px 6px;
+  font-size: var(--da-fs-micro);
+  font-weight: 700;
+  color: var(--da-text-3);
+}
+
+.resultCount {
+  padding: 14px 16px 6px;
+  font-size: var(--da-fs-caption);
+  font-weight: 700;
+  color: var(--da-text-2);
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+}
+
+.row {
+  display: flex;
+  gap: var(--da-space-3);
+  width: 100%;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: var(--da-radius-sm);
+  background: transparent;
+  text-align: left;
+  align-items: flex-start;
+  transition: background-color 0.1s ease;
+}
+
+.row:hover {
+  background: var(--da-bg);
+}
+
+.row[aria-current='true'] {
+  background: var(--da-primary-weak);
+}
+
+.rowBody {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.rowTitle {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--da-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rowSnippet {
+  font-size: var(--da-fs-caption);
+  color: var(--da-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rowMeta {
+  font-size: var(--da-fs-micro);
+  color: var(--da-text-3);
+}
+
+.semanticRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.semanticBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--da-primary-weak);
+  color: var(--da-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.semanticTerms {
+  font-size: 11.5px;
+  color: var(--da-text-3);
+}
+
+.toTop {
+  position: sticky;
+  bottom: 16px;
+  margin: 0 16px 12px auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--da-line);
+  border-radius: var(--da-pill);
+  background: var(--da-surface);
+  box-shadow: var(--da-shadow);
+  font-size: var(--da-fs-caption);
+  font-weight: 600;
+  color: var(--da-text-2);
+}
+
+.toTop:hover {
+  background: var(--da-bg);
+}

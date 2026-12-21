@@ -1,0 +1,387 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 64px;
+  background: var(--da-bg);
+}
+
+.topbar {
+  background: var(--da-surface);
+  border-bottom: 1px solid var(--da-line);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.body {
+  flex: 1;
+  padding: 24px;
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.controlPanel {
+  background: var(--da-surface);
+  border: 1px solid var(--da-line);
+  border-radius: var(--da-radius);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.controlGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: var(--da-fs-caption);
+  color: var(--da-text-2);
+}
+
+.stage {
+  position: relative;
+  background: #0f0f0f;
+  border-radius: var(--da-radius-lg);
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--da-shadow);
+}
+
+.mockChromeBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--da-surface);
+  border-bottom: 1px solid var(--da-line);
+}
+
+.urlBox {
+  flex: 1;
+  background: var(--da-bg);
+  border-radius: var(--da-pill);
+  padding: 6px 14px;
+  font-size: var(--da-fs-caption);
+  color: var(--da-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolbarIconWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--da-primary-weak);
+}
+
+.badgeDot {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--da-primary);
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.badgeCheck {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--da-primary-hover);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.videoArea {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.shortsCard {
+  width: 280px;
+  height: 440px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #374151 0%, #1f2937 100%);
+  color: #f9fafb;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.shortsPlatform {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.shortsChannel {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.shortsTitle {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #e5e7eb;
+}
+
+/* SCR-05 팝업 */
+.popupStage {
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  background: var(--da-line-2);
+  border-radius: var(--da-radius-lg);
+}
+
+.popup {
+  width: 360px;
+  padding: var(--da-space-4);
+  background: var(--da-surface);
+  border-radius: var(--da-radius);
+  border: 1px solid var(--da-line);
+  box-shadow: var(--da-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--da-space-3);
+}
+
+.popupHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--da-space-2);
+}
+
+.popupBrand {
+  display: flex;
+  align-items: center;
+  gap: var(--da-space-2);
+  font-size: var(--da-fs-subtitle);
+  font-weight: 800;
+}
+
+.segBadge {
+  font-size: var(--da-fs-micro);
+  font-weight: 700;
+  color: var(--da-primary);
+  background: var(--da-primary-weak);
+  padding: 2px 8px;
+  border-radius: var(--da-pill);
+}
+
+.popupNow {
+  padding: 12px 14px;
+  border-radius: var(--da-radius);
+  background: var(--da-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.popupLabel {
+  font-size: var(--da-fs-micro);
+  color: var(--da-text-3);
+}
+
+.popupTitle {
+  font-size: var(--da-fs-body-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popupMuted {
+  font-size: var(--da-fs-caption);
+  color: var(--da-text-2);
+}
+
+.popupSavedBtn {
+  background: var(--da-primary-weak) !important;
+  color: var(--da-primary) !important;
+}
+
+.popupFailedBtn {
+  background: var(--da-surface) !important;
+  border-color: var(--da-danger) !important;
+  color: var(--da-danger) !important;
+}
+
+/* SCR-02 툴바 고정 안내 */
+.pinStage {
+  background: var(--da-surface);
+  border: 1px solid var(--da-line);
+  border-radius: var(--da-radius-lg);
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.pinTitle {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.pinLead {
+  font-size: var(--da-fs-body);
+  color: var(--da-text-2);
+}
+
+.pinSteps {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+}
+
+@media (max-width: 720px) {
+  .pinSteps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pinStep {
+  background: var(--da-bg);
+  border: 1px solid var(--da-line);
+  border-radius: var(--da-radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.pinStepHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+}
+
+.pinNum {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--da-primary);
+  color: #ffffff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.pinPic {
+  height: 70px;
+  border-radius: var(--da-radius-sm);
+  background: var(--da-surface);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 12px;
+  color: var(--da-text-2);
+}
+
+.pinPicCenter {
+  justify-content: center;
+}
+
+.pinHi {
+  outline: 2px solid var(--da-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pinMenuPill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--da-line);
+  border-radius: var(--da-radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pinDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--da-primary);
+  margin-left: 6px;
+}
+
+.pinDesc {
+  font-size: var(--da-fs-caption);
+  color: var(--da-text-3);
+}
+
+.pinBtns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.logBar {
+  font-size: var(--da-fs-caption);
+  color: var(--da-text-2);
+  background: var(--da-surface);
+  border: 1px solid var(--da-line);
+  border-radius: var(--da-radius-sm);
+  padding: 10px 14px;
+}

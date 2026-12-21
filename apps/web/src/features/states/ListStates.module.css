@@ -1,0 +1,68 @@
+.panel {
+  background: var(--da-surface);
+  border-radius: var(--da-radius);
+  border: 1px solid var(--da-line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.thumb {
+  width: 48px;
+  height: 64px;
+  border-radius: var(--da-radius-sm);
+  background: var(--da-line-2);
+  flex: none;
+}
+
+.lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--da-line-2);
+}
+
+.barLg {
+  height: 18px;
+  border-radius: 6px;
+  background: var(--da-line-2);
+}
+
+.errorPanel {
+  background: var(--da-surface);
+  border-radius: var(--da-radius);
+  border: 1px solid var(--da-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  height: 100%;
+}
+
+.errorPanel h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--da-text);
+}
+
+.errorPanel p {
+  font-size: var(--da-fs-caption);
+  color: var(--da-text-3);
+}

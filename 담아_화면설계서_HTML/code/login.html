@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="크롬 확장 프로그램 담아의 SCR-01 시작(로그인) 화면을 실제로 가져다 쓸 수 있는 HTML·CSS 코드입니다. 디자인 토큰과 컴포넌트 스타일, 상태별 표시 규칙이 들어 있고, 위 막대에서 상태를 바꿔 보거나 코드를 복사·저장할 수 있습니다." data-dev>
+<title>SCR-01 시작(로그인) · 담아</title>
+<!--
+  담아 SCR-01 시작(로그인)
+  확장 프로그램 파일: welcome.html
+  화면설계서: 담아 화면설계서 SCR-01 (번호별 동작·상태·예외 설명)
+  상태: 화면 루트의 data-state = default | need-login | error
+  이 파일은 정적 마크업이에요. 데이터·클릭 동작은 확장 프로그램 코드에서 붙여 주세요.
+-->
+<style>
+/* ===== 담아 디자인 토큰 (모든 화면 공통) ===== */
+:root{
+  --da-primary:#2563EB; --da-primary-hover:#1D4ED8; --da-primary-weak:#EFF4FF;
+  --da-text:#111827; --da-text-2:#4B5563; --da-text-3:#6B7280; --da-text-4:#9CA3AF;
+  --da-bg:#F7F8FA; --da-surface:#FFFFFF; --da-line:#E5E7EB; --da-line-2:#F0F1F3;
+  --da-danger:#DC2626; --da-danger-weak:#FEF2F2; --da-hl:#FDE68A;
+  --da-radius:12px; --da-radius-sm:8px; --da-pill:999px;
+  /* 글자 크기 단계 (화면설계서 6장). 이 단계 안에서만 골라요 */
+  --da-fs-display:32px; --da-fs-title:20px; --da-fs-subtitle:16px; --da-fs-body:15px; --da-fs-body-sm:14px; --da-fs-caption:13px; --da-fs-micro:12px;
+  /* 여백 단계: 4px와 8px의 배수 */
+  --da-space-1:4px; --da-space-2:8px; --da-space-3:12px; --da-space-4:16px; --da-space-5:24px; --da-space-6:32px; --da-space-7:48px;
+  --da-shadow:0 8px 24px rgba(17,24,39,.12);
+  --da-focus:0 0 0 3px rgba(37,99,235,.35);
+  /* 폰트: 확장 프로그램에서는 Noto Sans KR 파일을 패키지에 넣고 @font-face로 불러 주세요(원격 폰트는 막힐 수 있어요). */
+  --da-font:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--da-font);font-size:14px;line-height:1.5;color:var(--da-text);background:var(--da-bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:none;box-shadow:var(--da-focus)}
+.da-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 버튼 */
+.da-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:var(--da-radius);border:1px solid transparent;background:var(--da-line-2);color:var(--da-text);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.da-btn--primary{background:var(--da-primary);color:#fff}
+.da-btn--primary:hover{background:var(--da-primary-hover)}
+.da-btn--outline{background:var(--da-surface);border-color:var(--da-line);color:var(--da-text-2)}
+.da-btn--ghost{background:transparent;color:var(--da-text-3)}
+.da-btn--danger{background:var(--da-danger);color:#fff}
+.da-btn--sm{height:34px;padding:0 12px;font-size:13px;border-radius:var(--da-radius-sm)}
+.da-btn--block{width:100%}
+.da-btn:disabled,.da-btn[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+
+/* 칩 · 태그 · 상태 배지 */
+.da-chip{height:32px;padding:0 14px;border-radius:var(--da-pill);border:1px solid var(--da-line);background:var(--da-surface);color:var(--da-text-2);font-size:13px;font-weight:600}
+.da-chip[aria-pressed="true"]{background:var(--da-text);border-color:var(--da-text);color:#fff}
+.da-chip--ghost{border-color:transparent;background:var(--da-line-2)}
+.da-chip:disabled{opacity:.4;cursor:not-allowed}
+.da-tags{display:flex;flex-wrap:wrap;gap:6px}
+.da-tag{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:var(--da-pill);background:var(--da-primary-weak);color:var(--da-primary);font-size:12.5px;font-weight:600}
+.da-status{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.da-status--ing{background:var(--da-primary-weak);color:var(--da-primary)}
+.da-status--gray{background:var(--da-line-2);color:var(--da-text-3)}
+.da-status--fail{background:var(--da-danger-weak);color:var(--da-danger)}
+mark.da-hl{background:var(--da-hl);color:inherit;border-radius:3px;padding:0 1px}
+mark.da-hl--now{background:var(--da-primary);color:#fff}
+.da-thumb{flex:none;width:48px;height:64px;border-radius:var(--da-radius-sm);background:var(--da-line);display:grid;place-items:center;color:var(--da-text-4)}
+
+/* ===== SCR-01 시작(로그인) · welcome.html =====
+   왼쪽: 무엇을 해 주는지 + 유일한 주요 버튼(Google로 시작하기)
+   오른쪽: 쓰는 법 3단계(누를 수 없음). 좁은 창에서는 위아래로 쌓여요. */
+.da-welcome{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 24px}
+.da-welcome__inner{width:100%;max-width:880px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:center}
+.da-welcome__main{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.da-brandrow{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;white-space:nowrap}
+.da-welcome h1{font-size:32px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.da-welcome__lead{margin-top:10px;font-size:16px;line-height:1.6;color:var(--da-text-2);max-width:26em}
+.da-banner{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:var(--da-radius);background:var(--da-primary-weak);color:var(--da-primary);font-size:14px;font-weight:700}
+.da-google{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px;height:52px;border-radius:var(--da-radius);border:1px solid var(--da-line);background:var(--da-surface);font-size:16px;font-weight:700;color:var(--da-text)}
+.da-google:hover{background:var(--da-bg)}
+.da-error{margin-top:-8px;color:var(--da-danger);font-size:13.5px;font-weight:600}
+.da-fine{font-size:12px;line-height:1.5;color:var(--da-text-3);max-width:26em}.da-fine a{color:inherit}
+.da-howto{background:var(--da-surface);border:1px solid var(--da-line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.da-howto h2{font-size:13px;font-weight:700;color:var(--da-text-3)}
+.da-howto ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.da-howto li{display:flex;gap:12px}
+.da-howto__n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--da-primary);color:#fff;font-size:12px;font-weight:700;line-height:22px;text-align:center}
+.da-howto li b{display:block;font-size:14px;margin-bottom:6px}
+.da-mini-save{width:fit-content;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:var(--da-pill);border:1.5px solid var(--da-primary);color:var(--da-primary);font-size:12px;font-weight:800;background:#fff}
+.da-mini-lines{display:flex;flex-direction:column;gap:5px;width:170px}.da-mini-lines i{display:block;height:7px;border-radius:4px;background:var(--da-line)}
+.da-mini-q{display:flex;align-items:center;gap:6px;width:170px;height:28px;padding:0 10px;border:1px solid var(--da-line);border-radius:8px;font-size:12.5px;color:var(--da-text-2)}
+.da-mini-hit{display:block;margin-top:6px;font-size:12.5px;color:var(--da-text-2)}
+.da-howto__lim{padding-top:12px;border-top:1px solid var(--da-line);font-size:12px;color:var(--da-text-3)}
+@media (max-width:760px){.da-welcome__inner{grid-template-columns:1fr;gap:32px}}
+
+/* ===== 상태 표시 규칙: 화면 루트의 data-state 값에 따라 data-when(그 상태에서만 보임)·data-unless(그 상태에서 숨김)를 켜고 꺼요 ===== */
+[data-when]{display:none}
+[data-state="default"] [data-when~="default"],[data-state="default"][data-when~="default"]{display:var(--d,block)}
+[data-state="default"] [data-unless~="default"]{display:none}
+[data-state="need-login"] [data-when~="need-login"],[data-state="need-login"][data-when~="need-login"]{display:var(--d,block)}
+[data-state="need-login"] [data-unless~="need-login"]{display:none}
+[data-state="error"] [data-when~="error"],[data-state="error"][data-when~="error"]{display:var(--d,block)}
+[data-state="error"] [data-unless~="error"]{display:none}
+</style>
+<style data-dev>
+html{padding-top:52px}
+.da-app,.da-sd{height:calc(100vh - 52px)}
+.dev-bar{position:fixed;top:0;left:0;right:0;z-index:2147483647;height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#111827;color:#E5E7EB;font:13px/1.3 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:auto;white-space:nowrap}
+.dev-bar a{color:#93C5FD;text-decoration:none;font-weight:700}
+.dev-bar .f{font-family:ui-monospace,Menlo,monospace;color:#9CA3AF}
+.dev-bar .sp{flex:1}
+.dev-bar .st{display:flex;gap:4px;align-items:center}
+.dev-bar button{height:32px;padding:0 12px;border-radius:8px;border:1px solid #374151;background:#1F2937;color:#E5E7EB;font:inherit;font-weight:600;cursor:pointer}
+.dev-bar button[aria-pressed="true"]{background:#2563EB;border-color:#2563EB;color:#fff}
+.dev-bar button.pri{background:#fff;color:#111827;border-color:#fff}
+.dev-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:2147483647;opacity:0;pointer-events:none;transition:opacity .2s}.dev-toast.on{opacity:1}
+.dev-code{position:fixed;inset:0;z-index:2147483647;background:rgba(17,24,39,.6);display:none;place-items:center;padding:24px}.dev-code.on{display:grid}
+.dev-code>div{width:min(900px,100%);height:min(80vh,700px);background:#fff;border-radius:12px;display:flex;flex-direction:column;gap:10px;padding:16px}
+.dev-code textarea{flex:1;width:100%;font:12px/1.5 ui-monospace,Menlo,monospace;border:1px solid #E5E7EB;border-radius:8px;padding:10px}
+
+</style>
+</head>
+<body>
+<div class="dev-bar" id="dev-bar" data-dev data-file="login.html"><a href="../login.html">← SCR-01 시작(로그인) 화면설계서</a><span class="f">code/login.html · 확장 프로그램 파일: welcome.html</span><span class="st"><span>상태</span><button type="button" data-set-state="default" aria-pressed="true">기본</button><button type="button" data-set-state="need-login" aria-pressed="false">로그인 필요 안내</button><button type="button" data-set-state="error" aria-pressed="false">로그인 실패</button></span><span class="sp"></span><a href="pin-guide.html" title="SCR-02 툴바 고정 안내">→</a><button type="button" id="dev-save">HTML 저장</button><button type="button" class="pri" id="dev-copy">코드 복사</button></div>
+<div class="dev-toast" id="dev-toast" role="status" data-dev></div>
+<div class="dev-code" id="dev-code" data-dev><div><p></p><textarea readonly aria-label="화면 코드"></textarea><button type="button">닫기</button></div></div>
+<main class="da-welcome" data-state="default">
+  <div class="da-welcome__inner">
+    <div class="da-welcome__main">
+      <!-- 상태 need-login: 로그인 안 한 채 저장 버튼·툴바 아이콘을 눌러서 열렸을 때만 (ACC-02) -->
+      <p class="da-banner" data-when="need-login" style="--d:flex"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1z"/><path d="M9.5 9h5M9.5 12h5"/></svg>저장하려면 먼저 로그인해 주세요</p>
+      <div class="da-brandrow"><svg class="da-logo" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2563EB"/><g transform="translate(3.6 3.6) scale(.7)"><path d="M5.5 2.5h13v19L12 16.8 5.5 21.5z" fill="#fff"/><path d="M8 7h3.1l1.2 1.4H16v5.8H8z" fill="#2563EB"/></g></svg>담아</div>
+      <div>
+        <h1>쇼츠로 본 정보,<br>글로 남겨 두고 다시 찾아요</h1>
+        <p class="da-welcome__lead">유튜브·인스타·틱톡 쇼츠를 저장하면 말한 내용을 받아써 두고, 기억나는 단어 하나로 다시 찾을 수 있어요.</p>
+      </div>
+      <!-- 화면의 유일한 주요 버튼. 구글 계정 선택 창 열기(chrome.identity). 첫 로그인이면 pin-guide(SCR-02)로 (ACC-01)
+           버튼 모양은 Google 로그인 버튼 가이드를 따라요 -->
+      <button class="da-google" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google로 시작하기</button>
+      <!-- 상태 error: 계정 선택 창을 닫았거나 로그인이 실패했을 때 -->
+      <p class="da-error" role="alert" data-when="error">로그인을 끝내지 못했어요. 다시 눌러 주세요</p>
+      <p class="da-fine">이메일과 이름만 받아요. 시작하면 <a href="#terms">이용약관</a>과 <a href="#privacy">개인정보 처리방침</a>에 동의하는 것으로 봐요.</p>
+    </div>
+    <!-- 쓰는 법 3단계: 안내용 그림이라 누를 수 없어요 -->
+    <aside class="da-howto" aria-labelledby="howto-h">
+      <h2 id="howto-h">이렇게 써요</h2>
+      <ol>
+        <li><span class="da-howto__n">1</span><div><b>쇼츠 화면에서 저장 버튼 누르기</b><span class="da-mini-save" aria-hidden="true"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1z"/><path d="M9.5 9h5M9.5 12h5"/></svg>이 쇼츠 저장</span></div></li>
+        <li><span class="da-howto__n">2</span><div><b>말한 내용을 글로 받아써 둬요</b><span class="da-mini-lines" aria-hidden="true"><i></i><i></i><i style="width:60%"></i></span></div></li>
+        <li><span class="da-howto__n">3</span><div><b>기억나는 단어로 다시 찾기</b><span class="da-mini-q" aria-hidden="true"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>요약</span><span class="da-mini-hit">…할 일만 뽑아서 <mark class="da-hl">요약</mark>해 줘요</span></div></li>
+      </ol>
+      <p class="da-howto__lim">유튜브 쇼츠·인스타 릴스·틱톡 영상에서만 저장할 수 있어요.</p>
+    </aside>
+  </div>
+</main>
+<script data-dev>
+(function(){
+  var root=document.querySelector('[data-state]'),DEF=root?root.getAttribute('data-state'):null;
+  var bar=document.getElementById('dev-bar'),toastEl=document.getElementById('dev-toast'),tt;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on');},2600);}
+  bar.querySelectorAll('[data-set-state]').forEach(function(b){b.addEventListener('click',function(){
+    root.setAttribute('data-state',b.getAttribute('data-set-state'));
+    bar.querySelectorAll('[data-set-state]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});});});
+  function code(){var c=document.documentElement.cloneNode(true);
+    c.querySelectorAll('[data-dev]').forEach(function(n){n.remove();});
+    var r=c.querySelector('[data-state]');if(r&&DEF)r.setAttribute('data-state',DEF);
+    return '<!doctype html>\n'+c.outerHTML.replace(/\n\s*\n\s*\n/g,'\n\n')+'\n';}
+  var box=document.getElementById('dev-code'),ta=box.querySelector('textarea');
+  function show(msg){box.querySelector('p').textContent=msg;ta.value=code();box.classList.add('on');ta.focus();ta.select();}
+  box.querySelector('button').addEventListener('click',function(){box.classList.remove('on');});
+  document.getElementById('dev-copy').addEventListener('click',function(){
+    var t=code();
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('코드를 복사했어요');},function(){show('바로 복사가 안 돼서 코드를 띄웠어요. 전체 선택된 상태에서 복사하세요.');});}
+    else show('바로 복사가 안 돼서 코드를 띄웠어요. 전체 선택된 상태에서 복사하세요.');});
+  var dl=null;try{var p=window.claude&&window.claude.use&&window.claude.use('downloads');if(p&&p.then)p.then(function(x){dl=x;},function(){});}catch(e){}
+  document.getElementById('dev-save').addEventListener('click',function(){
+    var fn=bar.getAttribute('data-file');
+    if(!dl){show('여기서는 바로 저장할 수 없어서 코드를 띄웠어요. 복사해서 '+fn+' 파일로 저장하세요.');return;}
+    dl.save({filename:fn,data:new Blob([code()],{type:'text/html'})}).then(function(){toast('저장했어요');},function(e){
+      if(e&&e.code==='declined')toast('저장을 취소했어요');else show('바로 저장할 수 없어서 코드를 띄웠어요. 복사해서 '+fn+' 파일로 저장하세요.');});});
+})();
+</script>
+</body>
+</html>

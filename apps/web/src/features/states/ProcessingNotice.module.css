@@ -1,0 +1,42 @@
+.proc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--da-space-2);
+  text-align: center;
+  padding: 40px 24px;
+  border-radius: var(--da-radius);
+  background: var(--da-bg);
+}
+
+.proc b {
+  font-size: var(--da-fs-subtitle);
+  color: var(--da-text);
+}
+
+.proc p {
+  font-size: 13.5px;
+  color: var(--da-text-2);
+  max-width: 360px;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--da-primary-weak);
+  border-top-color: var(--da-primary);
+  animation: da-spin 0.9s linear infinite;
+}
+
+@keyframes da-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+}

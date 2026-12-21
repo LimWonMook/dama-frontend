@@ -1,0 +1,11 @@
+.hl {
+  background: var(--da-hl);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.now {
+  background: var(--da-primary);
+  color: #ffffff;
+}

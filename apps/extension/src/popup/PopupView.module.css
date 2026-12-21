@@ -1,0 +1,79 @@
+.popup {
+  width: 360px;
+  padding: var(--da-space-4);
+  background: var(--da-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--da-space-3);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--da-space-2);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--da-space-2);
+  font-size: var(--da-fs-subtitle);
+  font-weight: 800;
+  color: var(--da-text);
+}
+
+.segmentBadge {
+  font-size: var(--da-fs-micro);
+  font-weight: 700;
+  color: var(--da-primary);
+  background: var(--da-primary-weak);
+  padding: 2px 8px;
+  border-radius: var(--da-pill);
+  font-variant-numeric: tabular-nums;
+}
+
+.nowBox {
+  padding: 12px 14px;
+  border-radius: var(--da-radius);
+  background: var(--da-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  font-size: var(--da-fs-micro);
+  color: var(--da-text-3);
+}
+
+.title {
+  font-size: var(--da-fs-body-sm);
+  font-weight: 700;
+  color: var(--da-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.muted {
+  font-size: var(--da-fs-caption);
+  color: var(--da-text-2);
+  line-height: 1.5;
+}
+
+.savedBtn {
+  background: var(--da-primary-weak) !important;
+  color: var(--da-primary) !important;
+  cursor: default;
+}
+
+.failedBtn {
+  background: var(--da-surface) !important;
+  border-color: var(--da-danger) !important;
+  color: var(--da-danger) !important;
+}
+
+.failedBtn:hover {
+  background: var(--da-danger-weak) !important;
+}

@@ -1,0 +1,58 @@
+/* ===== 담아 디자인 토큰 (모든 화면 공통 · 화면설계서 6.1 & code/*.html 기준) ===== */
+:root {
+  /* Brand */
+  --da-primary: #2563EB;
+  --da-primary-hover: #1D4ED8;
+  --da-primary-weak: #EFF4FF;
+
+  /* Text */
+  --da-text: #111827;
+  --da-text-2: #4B5563;
+  --da-text-3: #6B7280;
+  --da-text-4: #9CA3AF;
+
+  /* Surface & Border */
+  --da-bg: #F7F8FA;
+  --da-surface: #FFFFFF;
+  --da-line: #E5E7EB;
+  --da-line-2: #F0F1F3;
+  --da-line-strong: #D1D5DB;
+
+  /* Semantic */
+  --da-danger: #DC2626;
+  --da-danger-hover: #B91C1C;
+  --da-danger-weak: #FEF2F2;
+  --da-hl: #FDE68A;
+  --da-hl-now: #FFD43B;
+
+  /* Radius */
+  --da-radius: 12px;
+  --da-radius-sm: 8px;
+  --da-radius-lg: 16px;
+  --da-pill: 999px;
+
+  /* Typography Scale (화면설계서 6.1) */
+  --da-fs-display: 32px;
+  --da-fs-title: 20px;
+  --da-fs-subtitle: 16px;
+  --da-fs-body: 15px;
+  --da-fs-body-sm: 14px;
+  --da-fs-caption: 13px;
+  --da-fs-micro: 12px;
+
+  /* Spacing Scale (4px · 8px 배수) */
+  --da-space-1: 4px;
+  --da-space-2: 8px;
+  --da-space-3: 12px;
+  --da-space-4: 16px;
+  --da-space-5: 24px;
+  --da-space-6: 32px;
+  --da-space-7: 48px;
+
+  /* Elevation & Focus */
+  --da-shadow: 0 8px 24px rgba(17, 24, 39, 0.12);
+  --da-focus: 0 0 0 3px rgba(37, 99, 235, 0.35);
+
+  /* Font Family */
+  --da-font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}

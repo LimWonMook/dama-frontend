@@ -1,0 +1,25 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: var(--da-fs-micro);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ing {
+  background: var(--da-primary-weak);
+  color: var(--da-primary);
+}
+
+.gray {
+  background: var(--da-line-2);
+  color: var(--da-text-3);
+}
+
+.fail {
+  background: var(--da-danger-weak);
+  color: var(--da-danger);
+}

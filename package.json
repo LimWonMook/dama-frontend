@@ -1,0 +1,18 @@
+{
+  "name": "dama-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=@dama/web run dev",
+    "dev:web": "npm --workspace=@dama/web run dev",
+    "dev:ext": "npm --workspace=@dama/extension run dev",
+    "build": "npm run build:web && npm run build:ext",
+    "build:web": "npm --workspace=@dama/web run build",
+    "build:ext": "npm --workspace=@dama/extension run build",
+    "typecheck": "npm --workspace=@dama/shared run typecheck && npm --workspace=@dama/web run typecheck && npm --workspace=@dama/extension run typecheck"
+  }
+}
